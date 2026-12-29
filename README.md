@@ -1,6 +1,10 @@
 # HireSphere — Job Portal & Application Management System
 
 <p align="center">
+  <img src="./assets/hiresphere-banner.png" alt="HireSphere Project Banner" width="100%">
+</p>
+
+<p align="center">
   <strong>A full-stack recruitment platform connecting candidates with recruiters.</strong>
   <br>
   Discover opportunities, manage applications, and streamline hiring.
@@ -375,24 +379,31 @@ A live application URL will be added after deployment and verification.
 ## Screenshots
 
 ### 1. Landing Page
+
 ![HireSphere Landing Page](assets/screenshots/home.png)
 
 ### 2. Job Listings
+
 ![Job Listings](assets/screenshots/jobs.png)
 
 ### 3. Job Details
+
 ![Job Details](assets/screenshots/job-detail.png)
 
 ### 4. Candidate Dashboard
+
 ![Candidate Dashboard](assets/screenshots/candidate-dashboard.png)
 
 ### 5. Recruiter Dashboard
+
 ![Recruiter Dashboard](assets/screenshots/recruiter-dashboard.png)
 
 ### 6. Interview Management
+
 ![Interview Management](assets/screenshots/interviews.png)
 
 ### 7. API Documentation
+
 ![Swagger API Documentation](assets/screenshots/api-docs.png)
 
 ---
