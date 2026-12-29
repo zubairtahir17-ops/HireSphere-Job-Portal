@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}HireSphere | Find your next opportunity{% endblock %}
+{% block content %}
+<section class="hero-panel glass-panel p-4 p-lg-5 mb-5">
+<div class="row align-items-center g-4"><div class="col-lg-7"><span class="eyebrow">THE NEXT CHAPTER STARTS HERE</span>
+<h1 class="display-3 fw-bold mt-3">Your talent.<br><span class="gradient-text">Their next big thing.</span></h1>
+<p class="lead text-soft mt-3">A smarter space to discover meaningful work, meet ambitious teams and move your career forward.</p>
+<form class="search-bar row g-2 mt-4" action="{% url 'jobs:list' %}"><div class="col-md-5"><input class="form-control form-control-lg" name="q" placeholder="Job title, skill or company"></div><div class="col-md-4"><input class="form-control form-control-lg" name="location" placeholder="City or remote"></div><div class="col-md-3 d-grid"><button class="btn btn-primary btn-lg">Find jobs ↗</button></div></form>
+<div class="hero-meta mt-4"><span>✦ Curated opportunities</span><span>✦ Candidate-first tools</span><span>✦ {{ total_jobs }}+ live roles</span></div></div>
+<div class="col-lg-5"><div class="orbit-card"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-chip chip-a">✦ Your next move</div><div class="floating-chip chip-b">↗ Career growth</div><div class="hero-core"><span>H</span><small>MAKE IT<br>HAPPEN</small></div><div class="mini-stat"><strong>{{ total_jobs }}+</strong><span>open opportunities</span></div></div></div></div>
+</section>
+<div class="section-heading mb-4"><div><span class="eyebrow">FRESHLY POSTED</span><h2 class="mt-2">Opportunities worth a look</h2></div><a href="{% url 'jobs:list' %}" class="text-link">Explore all jobs →</a></div>
+<div class="row g-3">{% for job in featured_jobs %}<div class="col-md-6 col-xl-4"><article class="job-card glass-panel h-100"><div class="d-flex justify-content-between"><div class="company-avatar">{{ job.company.name|first|upper }}</div><span class="badge-soft">{{ job.get_work_mode_display }}</span></div><h5 class="mt-3 mb-1">{{ job.title }}</h5><p class="text-soft mb-3">{{ job.company.name }} · {{ job.location }}</p><div class="d-flex flex-wrap gap-2 mb-4"><span class="tag">{{ job.get_employment_type_display }}</span>{% if job.salary_min %}<span class="tag">PKR {{ job.salary_min }}–{{ job.salary_max }}</span>{% endif %}</div><a href="{{ job.get_absolute_url }}" class="btn btn-outline-light w-100 rounded-pill">View opportunity</a></article></div>{% empty %}<div class="col-12"><div class="glass-panel p-5 text-center"><h4>Great opportunities are on their way.</h4><p class="text-soft mb-0">Check back soon or create a recruiter account to post the first role.</p></div></div>{% endfor %}</div>
+{% endblock %}

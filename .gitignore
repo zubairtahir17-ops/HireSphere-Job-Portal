@@ -1,0 +1,38 @@
+# Environment variables
+.env
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django database
+db.sqlite3
+
+# Django static and media files
+staticfiles/
+media/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Build files
+*.log
+
+# Temporary development and upgrade patches
+APPLY_PHASE_*.txt
+HireSphere_Upgrade_Patch/

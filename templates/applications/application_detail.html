@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Application details | HireSphere{% endblock %}
+{% block content %}
+<div class="glass-panel p-4 p-lg-5">
+  <span class="eyebrow">APPLICATION TRACKER</span>
+  <h1 class="mt-2">{{ application.job.title }}</h1>
+  <p class="text-soft">{{ application.job.company.name }} · {{ application.get_status_display }}</p>
+  <div class="pipeline my-4">
+    <span class="step done">Applied</span>
+    <span class="step {% if application.status == 'shortlisted' or application.status == 'interviewed' or application.status == 'hired' %}done{% endif %}">Shortlisted</span>
+    <span class="step {% if application.status == 'interviewed' or application.status == 'hired' %}done{% endif %}">Interviewed</span>
+    <span class="step {% if application.status == 'hired' %}done{% endif %}">Hired</span>
+  </div>
+  {% if application.status == 'rejected' %}<div class="alert alert-secondary">This application has been marked as rejected.</div>{% endif %}
+  <div class="row g-4">
+    <div class="col-lg-7"><h4>Cover letter</h4><p class="text-soft">{{ application.cover_letter|default:"No cover letter provided."|linebreaksbr }}</p></div>
+    <div class="col-lg-5"><h4>Submitted resume</h4>{% if application.resume_snapshot %}<a class="btn btn-outline-light rounded-pill" href="{{ application.resume_snapshot.url }}" target="_blank" rel="noopener">View submitted resume PDF ↗</a>{% else %}<p class="text-soft">No resume was attached to this application.</p>{% endif %}</div>
+  </div>
+  <hr class="line"><h4>Interview schedule</h4>
+  {% for slot in application.interviews.all %}
+    <div class="activity-row align-items-center"><div><strong>{{ slot.scheduled_at|date:"M d, Y · P" }}</strong><small>{{ slot.duration_minutes }} minutes{% if slot.notes %} · {{ slot.notes }}{% endif %}</small></div><div class="d-flex flex-wrap gap-2">{% if slot.meeting_link %}<a class="btn btn-sm btn-outline-light rounded-pill" href="{{ slot.meeting_link }}" target="_blank" rel="noopener">Join meeting ↗</a>{% endif %}{% if request.user.role == 'recruiter' and application.job.company.owner_id == request.user.id %}<a class="btn btn-sm btn-outline-light rounded-pill" href="{% url 'applications:edit_interview' slot.pk %}">Reschedule</a><form method="post" action="{% url 'applications:cancel_interview' slot.pk %}" onsubmit="return confirm('Cancel this interview?');">{% csrf_token %}<button class="btn btn-sm btn-outline-danger rounded-pill">Cancel</button></form>{% endif %}</div></div>
+  {% empty %}<p class="text-soft">No interview has been scheduled yet.</p>{% endfor %}
+  {% if request.user.role == 'recruiter' and application.job.company.owner_id == request.user.id and application.status != 'hired' and application.status != 'rejected' %}<a class="btn btn-primary rounded-pill mt-3" href="{% url 'applications:schedule_interview' application.pk %}">Schedule another interview</a>{% endif %}
+  <p class="small text-soft mt-4 mb-0">Submitted {{ application.applied_at|date:"M d, Y · P" }} · Last updated {{ application.updated_at|date:"M d, Y · P" }}</p>
+</div>
+{% endblock %}

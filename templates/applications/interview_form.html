@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ page_heading }} | HireSphere{% endblock %}
+{% block content %}
+<div class="form-shell glass-panel p-4 p-lg-5">
+  <span class="eyebrow">INTERVIEW MANAGEMENT</span>
+  <h1 class="mt-2">{{ page_heading|default:"Schedule interview" }}</h1>
+  <p class="text-soft">{{ application.candidate.full_name }} · {{ application.job.title }}</p>
+  <form method="post" novalidate>{% csrf_token %}
+    {% for field in form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}</div>{% endfor %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <button class="btn btn-primary rounded-pill">Save interview</button>
+    <a class="btn btn-outline-light rounded-pill ms-2" href="{% url 'applications:detail' application.pk %}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

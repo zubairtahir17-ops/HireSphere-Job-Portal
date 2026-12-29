@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Your companies | HireSphere{% endblock %}
+{% block content %}
+<div class="section-heading mb-4">
+  <div><span class="eyebrow">RECRUITER WORKSPACE</span><h1 class="mt-2">Your companies</h1><p class="text-soft">Manage the company profiles connected to your job listings.</p></div>
+  <a class="btn btn-primary rounded-pill px-4" href="{% url 'jobs:company_create' %}">+ Add company</a>
+</div>
+<div class="row g-3">
+  {% for company in companies %}
+  <div class="col-md-6 col-xl-4"><div class="glass-panel p-4 h-100">
+    <div class="d-flex align-items-center gap-3 mb-3">
+      {% if company.logo %}<img src="{{ company.logo.url }}" alt="{{ company.name }} logo" class="company-logo">{% else %}<div class="company-avatar">{{ company.name|first|upper }}</div>{% endif %}
+      <div><h4 class="mb-1">{{ company.name }}</h4><p class="text-soft small mb-0">{{ company.industry|default:"Industry not specified" }}</p></div>
+    </div>
+    <p class="text-soft small">{{ company.location }} · {{ company.jobs.count }} job listing{{ company.jobs.count|pluralize }}</p>
+    {% if company.description %}<p class="small">{{ company.description|truncatewords:24 }}</p>{% endif %}
+    <div class="d-flex gap-2 mt-3"><a class="btn btn-outline-light btn-sm rounded-pill" href="{% url 'jobs:company_edit' company.pk %}">Edit profile</a>
+      {% if not company.jobs.exists %}<form method="post" action="{% url 'jobs:company_delete' company.pk %}" onsubmit="return confirm('Delete this company profile?')">{% csrf_token %}<button class="btn btn-outline-danger btn-sm rounded-pill">Delete</button></form>{% endif %}
+    </div>
+  </div></div>
+  {% empty %}
+  <div class="col-12"><div class="glass-panel text-center p-5"><h3>No company profiles yet</h3><p class="text-soft">Create a company profile before publishing your first job.</p><a class="btn btn-primary rounded-pill" href="{% url 'jobs:company_create' %}">Create company</a></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
