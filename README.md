@@ -374,19 +374,26 @@ A live application URL will be added after deployment and verification.
 
 ## Screenshots
 
-The following screenshots will document the main application interfaces.
+### 1. Landing Page
+![HireSphere Landing Page](assets/screenshots/home.png)
 
-| Section               | Screenshot                                   |
-| --------------------- | -------------------------------------------- |
-| Landing Page          | `assets/screenshots/home.png`                |
-| Job Listings          | `assets/screenshots/jobs.png`                |
-| Job Details           | `assets/screenshots/job-detail.png`          |
-| Candidate Dashboard   | `assets/screenshots/candidate-dashboard.png` |
-| Recruiter Dashboard   | `assets/screenshots/recruiter-dashboard.png` |
-| Interview Management  | `assets/screenshots/interviews.png`          |
-| Swagger Documentation | `assets/screenshots/api-docs.png`            |
+### 2. Job Listings
+![Job Listings](assets/screenshots/jobs.png)
 
-_Screenshots will be added as the application interface is documented._
+### 3. Job Details
+![Job Details](assets/screenshots/job-detail.png)
+
+### 4. Candidate Dashboard
+![Candidate Dashboard](assets/screenshots/candidate-dashboard.png)
+
+### 5. Recruiter Dashboard
+![Recruiter Dashboard](assets/screenshots/recruiter-dashboard.png)
+
+### 6. Interview Management
+![Interview Management](assets/screenshots/interviews.png)
+
+### 7. API Documentation
+![Swagger API Documentation](assets/screenshots/api-docs.png)
 
 ---
 
